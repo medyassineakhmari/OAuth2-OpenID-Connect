@@ -274,7 +274,7 @@ await testUtils.sleep(1000); // 1 seconde
 
 ---
 
-## 🔧 Configuration
+## Configuration
 
 ### Variables d'Environnement
 
@@ -313,18 +313,6 @@ Ouvrir dans navigateur:
 ```bash
 open tests/coverage/lcov-report/index.html
 ```
-
----
-
-## Checklist Avant Commit
-
-Avant de commiter, vérifier:
-
-- [ ] `npm test` passe à 100%
-- [ ] `npm run test:coverage` > 60% sur toutes métriques
-- [ ] Pas de `console.log` ou `debugger` dans le code
-- [ ] Tests documentés avec descriptions claires
-- [ ] Mocks nettoyés dans `afterEach`
 
 ---
 
