@@ -1,24 +1,24 @@
-# 🧪 Tests Use Cases - OAuth2 Device Flow
+# Tests Use Cases - OAuth2 Device Flow
 
 Tests complets couvrant tous les use cases de l'application OAuth2 Device Flow.
 
-## 📋 Couverture
+## Couverture
 
 ### Tests Implémentés
 
 | Fichier | Use Cases | Tests | Statut |
 |---------|-----------|-------|--------|
-| `webapp-auth.test.js` | UC01-UC06 | 25+ | ✅ Complet |
-| `webapp-pages.test.js` | UC07-UC10 | 20+ | ✅ Complet |
-| `webapp-device-activation.test.js` | UC11-UC12 | 15+ | ✅ Complet |
-| `device-app.test.js` | UC13-UC19 | 30+ | ✅ Complet |
-| `security.test.js` | S01-S05 | 40+ | ✅ Complet |
+| `webapp-auth.test.js` | UC01-UC06 | 25+ | Complet |
+| `webapp-pages.test.js` | UC07-UC10 | 20+ | Complet |
+| `webapp-device-activation.test.js` | UC11-UC12 | 15+ | Complet |
+| `device-app.test.js` | UC13-UC19 | 30+ | Complet |
+| `security.test.js` | S01-S05 | 40+ | Complet |
 
 **Total:** 130+ tests couvrant 19 use cases fonctionnels + 5 aspects sécurité
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ```bash
 cd tests/use-cases
@@ -27,7 +27,7 @@ npm install
 
 ---
 
-## 🏃 Exécution des Tests
+## Exécution des Tests
 
 ### Tous les tests
 ```bash
@@ -69,7 +69,7 @@ npm run test:verbose
 
 ---
 
-## 📊 Objectifs de Couverture
+## Objectifs de Couverture
 
 Configuration dans `package.json`:
 
@@ -86,7 +86,7 @@ Configuration dans `package.json`:
 
 ---
 
-## 📁 Structure des Tests
+## Structure des Tests
 
 ```
 tests/use-cases/
@@ -102,36 +102,36 @@ tests/use-cases/
 
 ---
 
-## 🔍 Détail des Tests
+## Détail des Tests
 
 ### webapp-auth.test.js (UC01-UC06)
 
 **Authentification WebApp**
 
-- ✅ UC01: Login avec PKCE
+- UC01: Login avec PKCE
   - Génération code_verifier et code_challenge
   - Stockage en session
   - Redirection Keycloak
 
-- ✅ UC02: Register
+- UC02: Register
   - Construction URL inscription
   - PKCE parameters
 
-- ✅ UC03: Callback OAuth2
+- UC03: Callback OAuth2
   - Échange code contre tokens
   - Validation state (CSRF protection)
   - Récupération userinfo
   - Redirection /profile
 
-- ✅ UC04: Logout Simple
+- UC04: Logout Simple
   - Destruction session
   - Redirection Keycloak logout
 
-- ✅ UC05: Logout avec Révocation
+- UC05: Logout avec Révocation
   - Révocation access_token
   - Révocation refresh_token
 
-- ✅ UC06: Révocation API
+- UC06: Révocation API
   - Endpoint POST /auth/revoke
   - Gestion erreurs
 
@@ -141,21 +141,21 @@ tests/use-cases/
 
 **Pages Protégées**
 
-- ✅ UC07: Home (publique)
+- UC07: Home (publique)
   - Accessible sans auth
   - Liens login/register
 
-- ✅ UC08: Profile (protégée)
+- UC08: Profile (protégée)
   - Redirect si non auth
   - Auto-refresh token
   - Affichage userinfo
 
-- ✅ UC09: Devices
+- UC09: Devices
   - Appel Keycloak Account API
   - Filtrage par clientId
   - Gestion erreurs
 
-- ✅ UC10: API Devices
+- UC10: API Devices
   - Retour JSON
   - Timestamp
   - Access_token validation
@@ -166,11 +166,11 @@ tests/use-cases/
 
 **Activation Device**
 
-- ✅ UC11: GET /activate
+- UC11: GET /activate
   - Affichage formulaire
   - Pré-remplissage code (QR)
 
-- ✅ UC12: POST /activate
+- UC12: POST /activate
   - Redirection Keycloak
   - Formatage code (uppercase, sans tirets)
   - Validation
@@ -181,33 +181,33 @@ tests/use-cases/
 
 **Device Flow Complet**
 
-- ✅ UC13: Start Device Flow
+- UC13: Start Device Flow
   - Appel Keycloak /auth/device
   - Génération QR code
   - Stockage état
 
-- ✅ UC14: Polling
+- UC14: Polling
   - Interval régulier
   - Gestion authorization_pending
   - Gestion slow_down
   - Timeout
 
-- ✅ UC15: Obtention Token
+- UC15: Obtention Token
   - Stockage access_token
   - Stockage refresh_token
 
-- ✅ UC16: UserInfo
+- UC16: UserInfo
   - Appel /userinfo
   - Claims utilisateur
 
-- ✅ UC17: Logout Device
+- UC17: Logout Device
   - Révocation refresh_token
   - Nettoyage état
 
-- ✅ UC18: Status Check
+- UC18: Status Check
   - États: authenticated, pending, not authenticated
 
-- ✅ UC19: Open Browser
+- UC19: Open Browser
   - Ouverture automatique
   - URL webapp
 
@@ -217,34 +217,34 @@ tests/use-cases/
 
 **Sécurité**
 
-- ✅ S01: PKCE
+- S01: PKCE
   - Génération code_verifier (43-128 chars)
   - Génération code_challenge (SHA256)
   - Protection interception
 
-- ✅ S02: CSRF
+- S02: CSRF
   - Génération state aléatoire
   - Validation state au callback
   - Protection attaques CSRF
 
-- ✅ S03: Auto-Refresh
+- S03: Auto-Refresh
   - Détection expiration < 5min
   - Refresh automatique
   - Gestion erreurs
 
-- ✅ S04: Token Revocation
+- S04: Token Revocation
   - Révocation access_token
   - Révocation refresh_token
   - Invalidation immédiate
 
-- ✅ S05: HTTPS
+- S05: HTTPS
   - Certificats TLS
   - Cookies secure
   - Redirect URI validation
 
 ---
 
-## 🛠️ Utilities de Test
+## Utilities de Test
 
 Le fichier `setup.js` fournit des utilities:
 
@@ -299,7 +299,7 @@ REALM=custom-realm
 
 ---
 
-## 📈 Rapport de Couverture
+## Rapport de Couverture
 
 Après `npm run test:coverage`, consultez:
 
@@ -316,7 +316,7 @@ open tests/coverage/lcov-report/index.html
 
 ---
 
-## ✅ Checklist Avant Commit
+## Checklist Avant Commit
 
 Avant de commiter, vérifier:
 
@@ -328,7 +328,7 @@ Avant de commiter, vérifier:
 
 ---
 
-## 🐛 Debugging
+## Debugging
 
 ### Test spécifique
 ```bash
@@ -349,7 +349,7 @@ Puis ouvrir `chrome://inspect`
 
 ---
 
-## 📚 Ressources
+## Ressources
 
 - [Jest Documentation](https://jestjs.io/)
 - [Supertest Documentation](https://github.com/visionmedia/supertest)
@@ -359,7 +359,7 @@ Puis ouvrir `chrome://inspect`
 
 ---
 
-## 🤝 Contribution
+## Contribution
 
 Pour ajouter un test:
 
@@ -371,21 +371,13 @@ Pour ajouter un test:
 
 ---
 
-## 📝 Notes
+## Notes
 
 ### Limitations
 
 - Tests unitaires mockent Keycloak (pas de tests E2E complets)
 - Certains tests nécessitent services en cours d'exécution
 - Polling tests utilisent fake timers (pas de vrais délais)
-
-### Améliorations Futures
-
-- [ ] Tests E2E avec Playwright/Cypress
-- [ ] Tests de charge (JMeter, k6)
-- [ ] Tests de sécurité automatisés (OWASP ZAP)
-- [ ] CI/CD GitHub Actions
-- [ ] Mutation testing (Stryker)
 
 ---
 
