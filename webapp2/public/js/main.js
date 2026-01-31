@@ -267,4 +267,36 @@ document.addEventListener('DOMContentLoaded', () => {
         refreshDevices();
         setInterval(refreshDevices, 5000);
     }
+
+    async function handleRevoke(sessionId) {
+        if (!confirm("Voulez-vous vraiment déconnecter cet appareil à distance ?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch('/devices/revoke', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sessionId: sessionId })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                // Effet visuel de suppression
+                const element = document.getElementById(`session-${sessionId}`);
+                if (element) {
+                    element.style.transition = "all 0.5s ease";
+                    element.style.opacity = "0";
+                    element.style.transform = "translateX(20px)";
+                    setTimeout(() => element.remove(), 500);
+                }
+            } else {
+                alert("Erreur lors de la révocation : " + result.error);
+            }
+        } catch (error) {
+            console.error("Erreur réseau:", error);
+            alert("Impossible de joindre le serveur.");
+        }
+    }
 });

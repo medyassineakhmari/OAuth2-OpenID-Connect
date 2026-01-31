@@ -103,4 +103,36 @@ router.get('/api/devices', refreshTokenIfNeeded, requireAuth, async (req, res) =
     });
 });
 
+/**
+ * POST /devices/revoke
+ * Révoque une session spécifique via Keycloak Account API
+ */
+router.post('/devices/revoke', refreshTokenIfNeeded, requireAuth, async (req, res) => {
+    const axios = require('axios');
+    const sessionId = req.body.sessionId;
+    const KEYCLOAK_INTERNAL_URL = process.env.KEYCLOAK_INTERNAL_URL || process.env.KEYCLOAK_URL || 'http://keycloak:8080';
+    const REALM = process.env.REALM || 'projetcis';
+
+    if (!sessionId) {
+        return res.status(400).json({ success: false, error: 'ID de session manquant' });
+    }
+
+    try {
+        // On envoie une requête DELETE à Keycloak avec le token de l'utilisateur
+        await axios.delete(
+            `${KEYCLOAK_INTERNAL_URL}/realms/${REALM}/account/sessions/${sessionId}`,
+            {
+                headers: { 'Authorization': `Bearer ${req.session.tokenSet.access_token}` },
+                timeout: 5000
+            }
+        );
+
+        console.log(`[Revocation] Session ${sessionId} supprimée avec succès`);
+        res.json({ success: true });
+    } catch (error) {
+        console.error('Erreur révocation Keycloak:', error.response?.data || error.message);
+        res.status(500).json({ success: false, error: 'Action refusée par Keycloak' });
+    }
+});
+
 module.exports = router;

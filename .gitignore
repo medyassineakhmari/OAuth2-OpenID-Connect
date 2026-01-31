@@ -33,3 +33,7 @@ docker-compose.override.yml
 # Divers
 dist/
 coverage/
+
+
+
+discours_cis.odt
